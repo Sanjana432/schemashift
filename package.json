@@ -1,0 +1,9 @@
+{
+  "name": "schemashift",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node server.mts", "test": "node --test", "demo": "node cli.mts" },
+  "dependencies": { "@electric-sql/pglite": "0.6.1" }
+}

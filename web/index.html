@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173431">
+  <title>SchemaShift · Migration workbench</title>
+  <link href="/style.css" rel="stylesheet">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap mast"><a href="/">SchemaShift</a><span>PostgreSQL migration</span></div></header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Move orders without losing writes.</h1>
+      <p>Copy existing orders into a normalized schema, keep new writes in sync, and switch only after the records agree.</p>
+    </section>
+    <p id="message" role="status">Opening the local database…</p>
+    <div class="board" id="workbench" hidden>
+      <section class="controls" aria-labelledby="control-title">
+        <h2 id="control-title">Rollout controls</h2>
+        <div class="unit"><h3>Capture new writes</h3><p>The legacy table mirrors inserts and updates while the migration runs.</p><button type="button" data-action="start">Enable dual writes</button></div>
+        <div class="unit"><h3>Copy existing orders</h3><p>Each batch commits its rows and checkpoint together.</p><div class="batch-row"><label>Rows per batch<input id="batch" type="number" min="1" max="100" value="60"></label><button type="button" data-action="batch">Run one batch</button></div></div>
+        <div class="unit"><h3>Test the cutover</h3><p>Change a target record to verify that parity blocks the switch.</p><div class="actions"><button type="button" data-action="drift">Inject a mismatch</button><button type="button" data-action="repair">Repair differences</button></div><button type="button" class="primary" data-action="cutover">Switch to the new schema</button></div>
+        <div class="unit"><h3>Simulate an order write</h3><div class="actions"><button type="button" data-action="append">Add order</button><button type="button" data-action="revise">Revise latest order</button></div></div>
+      </section>
+      <div class="inspector">
+        <section aria-labelledby="state-title" class="panel live">
+          <h2 id="state-title">Migration status</h2>
+          <div class="phases" aria-label="Migration phases"><span data-phase="source">Legacy only</span><span data-phase="dual">Dual writes</span><span data-phase="target">New schema</span></div>
+          <dl class="counts"><div><dt>Legacy orders</dt><dd id="legacy"></dd></div><div><dt>New orders</dt><dd id="target"></dd></div><div><dt>Unique customers</dt><dd id="customers"></dd></div></dl>
+          <label class="progress-label" for="progress">Backfill checkpoint <span id="checkpoint"></span></label>
+          <progress id="progress" max="1" value="0"></progress>
+        </section>
+        <section class="panel" aria-labelledby="verify-title">
+          <h2 id="verify-title">Parity check</h2><p id="parity"></p>
+          <ol id="differences"></ol>
+        </section>
+        <section class="panel" aria-labelledby="journal-title"><h2 id="journal-title">Audit trail</h2><ol id="events"></ol></section>
+      </div>
+    </div>
+    <footer>Synthetic orders · Database and demo state stay on this computer.</footer>
+  </main>
+</body>
+</html>
