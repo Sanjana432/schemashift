@@ -9,10 +9,11 @@
   <script src="/app.js" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to migration workbench</a>
   <header><div class="wrap mast"><a href="/">SchemaShift</a><span>PostgreSQL migration</span></div></header>
-  <main class="wrap">
+  <main class="wrap" id="main">
     <section class="intro">
-      <h1>Move orders without losing writes.</h1>
+      <h1>Online schema migration</h1>
       <p>Copy existing orders into a normalized schema, keep new writes in sync, and switch only after the records agree.</p>
     </section>
     <p id="message" role="status">Opening the local database…</p>
@@ -31,8 +32,9 @@
           <dl class="counts"><div><dt>Legacy orders</dt><dd id="legacy"></dd></div><div><dt>New orders</dt><dd id="target"></dd></div><div><dt>Unique customers</dt><dd id="customers"></dd></div></dl>
           <label class="progress-label" for="progress">Backfill checkpoint <span id="checkpoint"></span></label>
           <progress id="progress" max="1" value="0"></progress>
+          <p class="next-step" id="next-step"></p>
         </section>
-        <section class="panel" aria-labelledby="verify-title">
+        <section class="panel" id="verification" aria-labelledby="verify-title">
           <h2 id="verify-title">Parity check</h2><p id="parity"></p>
           <ol id="differences"></ol>
         </section>

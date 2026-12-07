@@ -35,6 +35,15 @@ function show(latest) {
   el("checkpoint").textContent = latest.ceiling ? latest.cursor + " / " + latest.ceiling : "Waiting to start";
   el("progress").max = latest.ceiling || 1;
   el("progress").value = latest.cursor;
+  const checkpointOpen = latest.phase !== "target" && (latest.phase === "source" || latest.cursor < latest.ceiling);
+  const hasDifferences = (latest.parity?.count ?? 0) > 0;
+  el("verification").dataset.state = checkpointOpen ? "pending" : hasDifferences ? "failed" : "ready";
+  const nextStep = latest.phase === "source" ? "Enable dual writes to capture new orders while the backfill runs."
+    : latest.phase === "target" ? "Cutover complete. New orders now write to the normalized schema."
+    : checkpointOpen ? "Run the next batch to advance the backfill checkpoint."
+    : hasDifferences ? "Repair the differences before switching schemas."
+    : "Parity verified. The new schema is ready for cutover.";
+  el("next-step").textContent = nextStep;
   el("parity").textContent = latest.parity === null
     ? "Passed at cutover. New writes now go to the normalized schema."
     : latest.parity.count ? latest.parity.count + (latest.parity.count === 1 ? " order differs." : " orders differ.")
