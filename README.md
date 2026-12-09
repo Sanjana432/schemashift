@@ -30,3 +30,5 @@ Open [the migration workbench](http://127.0.0.1:8182/). Browser changes are save
 - The app accepts bounded demo actions as JSON. The SQL and seed live in the repository. Production adapters would add customer identity policies, batch observability, CDC or cross-service coordination, and a separately designed compatibility window.
 
 The integration suite covers live writes during backfill, dirty-cutover rejection, repair, target-only writes, and reopen with a durable checkpoint. [PGlite documentation](https://pglite.dev/docs/)
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
